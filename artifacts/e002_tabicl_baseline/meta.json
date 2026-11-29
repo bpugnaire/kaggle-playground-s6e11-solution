@@ -1,0 +1,65 @@
+{
+  "exp_id": "e002_tabicl_baseline",
+  "description": "TabICLv2, raw features, 25k-row context",
+  "author": "bpugnaire",
+  "created_at_utc": "2026-11-01T23:38:50+00:00",
+  "script": "/tmp/s6e11_src/experiments/e002_tabicl_baseline.py",
+  "git": {
+    "commit": "f0d385c",
+    "dirty": false
+  },
+  "seed": 42,
+  "config": {
+    "package": "tabicl==2.2.0",
+    "checkpoint": "tabicl-classifier-v2-20260212.ckpt",
+    "n_context": 25000,
+    "n_estimators": 8,
+    "kv_cache": true,
+    "chunk_size": 5000
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "cv_auc_pooled": 0.941319,
+  "fold_aucs": [
+    0.937184,
+    0.942286,
+    0.940946,
+    0.945761,
+    0.940583
+  ],
+  "fold_auc_std": 0.002773,
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "runtime_s": 1429,
+  "public_lb": null,
+  "fold_seconds": [
+    288,
+    300,
+    276,
+    290,
+    275
+  ]
+}

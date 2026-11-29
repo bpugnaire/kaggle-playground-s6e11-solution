@@ -1,0 +1,24 @@
+{
+  "exp_id": "s001_stack",
+  "kind": "stack",
+  "members": [
+    "e014_xgb_parts_lr02",
+    "e015_gam_te5_parts",
+    "e011_xgb_te5_count"
+  ],
+  "stacker": "LogisticRegression(C=1) on logits",
+  "weights": {
+    "e014_xgb_parts_lr02": 0.6197,
+    "e015_gam_te5_parts": 0.2203,
+    "e011_xgb_te5_count": 0.1754
+  },
+  "cv_auc_pooled": 0.9504169509853284,
+  "fold_aucs": [
+    0.9476128974740996,
+    0.9507719283479413,
+    0.9505543603746431,
+    0.9535580046141151,
+    0.9498644697035673
+  ],
+  "created_at_utc": "2026-11-02T13:11:27+00:00"
+}

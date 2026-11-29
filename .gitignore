@@ -1,0 +1,32 @@
+.env
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Data & artifacts (Kaggle downloads, model outputs, submissions)
+data/
+*.csv
+*.parquet
+*.zip
+submissions/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Keep each experiment's meta.json in git, but not the large .npy predictions
+artifacts/*/*
+!artifacts/*/meta.json
+
+# Kaggle kernel bundles and downloaded outputs
+kaggle_kernels/
+!artifacts/*/*_best_params.json
+!artifacts/*/*_trials.csv
+catboost_info/
+logs/

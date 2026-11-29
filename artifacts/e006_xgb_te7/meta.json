@@ -1,0 +1,82 @@
+{
+  "exp_id": "e006_xgb_te7",
+  "description": "e004 + target encoding of 7 cols",
+  "author": "bpugnaire",
+  "created_at_utc": "2026-11-02T10:25:12+00:00",
+  "script": "/Users/bpugnaire/Dev/github/kaggle-playground-s6-e11/experiments/e006_xgb_te7.py",
+  "git": {
+    "commit": "18d1bea",
+    "dirty": true
+  },
+  "seed": 42,
+  "config": {
+    "n_estimators": 1100,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "min_child_weight": 5.672080176446556,
+    "subsample": 0.7653388598325903,
+    "colsample_bytree": 0.957655893846323,
+    "reg_lambda": 0.004590511054773704,
+    "reg_alpha": 0.14640106561491475,
+    "gamma": 0.9528447400482888,
+    "max_bin": 512,
+    "tree_method": "hist",
+    "enable_categorical": true,
+    "te_cols": [
+      "amount_usd",
+      "hours_since_last_txn",
+      "distance_from_home_km",
+      "account_balance_usd",
+      "velocity_score",
+      "merchant_risk_score",
+      "customer_age"
+    ],
+    "te_smoothing": 20,
+    "te_inner_folds": 5
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "cv_auc_pooled": 0.948431,
+  "fold_aucs": [
+    0.946223,
+    0.948755,
+    0.948261,
+    0.951738,
+    0.947329
+  ],
+  "fold_auc_std": 0.001852,
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "runtime_s": 43,
+  "public_lb": null,
+  "fold_seconds": [
+    8,
+    8,
+    8,
+    10,
+    8
+  ]
+}

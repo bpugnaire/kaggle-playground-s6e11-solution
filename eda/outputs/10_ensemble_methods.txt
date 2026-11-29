@@ -1,0 +1,43 @@
+fold 0 done: single 0.94767 mean_fam 0.94772 rank_fam 0.94770 lr_all 0.94812 nnlr_all 0.94810 lr_fwd 0.94802 hill 0.94803 lgbm 0.94773
+fold 1 done: single 0.95129 mean_fam 0.95163 rank_fam 0.95162 lr_all 0.95188 nnlr_all 0.95190 lr_fwd 0.95184 hill 0.95184 lgbm 0.95140
+fold 2 done: single 0.95116 mean_fam 0.95131 rank_fam 0.95130 lr_all 0.95155 nnlr_all 0.95147 lr_fwd 0.95147 hill 0.95144 lgbm 0.95152
+fold 3 done: single 0.95383 mean_fam 0.95451 rank_fam 0.95445 lr_all 0.95436 nnlr_all 0.95446 lr_fwd 0.95441 hill 0.95441 lgbm 0.95414
+fold 4 done: single 0.94974 mean_fam 0.95047 rank_fam 0.95043 lr_all 0.95038 nnlr_all 0.95038 lr_fwd 0.95019 hill 0.95032 lgbm 0.95022
+
+pool: 14 members
+
+  method  pooled  fold_mean      f0      f1      f2      f3      f4  vs_lr_all  folds_better
+nnlr_all 0.95120    0.95126 0.94810 0.95190 0.95147 0.95446 0.95038    0.00001             3
+  lr_all 0.95118    0.95126 0.94812 0.95188 0.95155 0.95436 0.95038    0.00000             0
+    hill 0.95118    0.95121 0.94803 0.95184 0.95144 0.95441 0.95032   -0.00005             1
+  lr_fwd 0.95111    0.95118 0.94802 0.95184 0.95147 0.95441 0.95019   -0.00007             1
+mean_fam 0.95109    0.95113 0.94772 0.95163 0.95131 0.95451 0.95047   -0.00013             2
+rank_fam 0.95110    0.95110 0.94770 0.95162 0.95130 0.95445 0.95043   -0.00016             2
+    lgbm 0.95085    0.95100 0.94773 0.95140 0.95152 0.95414 0.95022   -0.00025             0
+  single 0.95072    0.95074 0.94767 0.95129 0.95116 0.95383 0.94974   -0.00052             0
+
+what each method picked per fold:
+  single:
+    fold 0: e043_xgb_tuned_shallow
+    fold 1: e043_xgb_tuned_shallow
+    fold 2: e043_xgb_tuned_shallow
+    fold 3: e043_xgb_tuned_shallow
+    fold 4: e043_xgb_tuned_shallow
+  lr_fwd:
+    fold 0: ["e043_xgb_tuned_shallow", "e033_logreg_tok_tunedC", "e035_catboost_tok_features", "e042_xgb_pseudo_labels"]
+    fold 1: ["e043_xgb_tuned_shallow", "e037_logreg_sparse_onehot", "e042_xgb_pseudo_labels", "e028_realmlp_tok_32ep", "e015_gam_te5_parts", "e035_catboost_tok_features"]
+    fold 2: ["e043_xgb_tuned_shallow", "e037_logreg_sparse_onehot", "e042_xgb_pseudo_labels", "e003_tabpfn_baseline", "e035_catboost_tok_features", "e034_gam_tok_features"]
+    fold 3: ["e043_xgb_tuned_shallow", "e037_logreg_sparse_onehot", "e042_xgb_pseudo_labels", "e015_gam_te5_parts", "e035_catboost_tok_features"]
+    fold 4: ["e043_xgb_tuned_shallow", "e037_logreg_sparse_onehot", "e042_xgb_pseudo_labels", "e035_catboost_tok_features"]
+  hill:
+    fold 0: {"e043_xgb_tuned_shallow": 0.08, "e022_xgb_tok_downsample_bag": 0.08, "e042_xgb_pseudo_labels": 0.17, "e035_catboost_tok_features": 0.17, "e033_logreg_tok_tunedC": 0.08, "e037_logreg_sparse_onehot": 0.17, "e034_gam_tok_features": 0.08, "e028_realmlp_tok_32ep": 0.08, "e003_tabpfn_baseline": 0.08}
+    fold 1: {"e043_xgb_tuned_shallow": 0.08, "e042_xgb_pseudo_labels": 0.23, "e035_catboost_tok_features": 0.15, "e037_logreg_sparse_onehot": 0.23, "e034_gam_tok_features": 0.08, "e015_gam_te5_parts": 0.08, "e028_realmlp_tok_32ep": 0.08, "e026_realmlp_tok_features": 0.08}
+    fold 2: {"e043_xgb_tuned_shallow": 0.06, "e022_xgb_tok_downsample_bag": 0.06, "e042_xgb_pseudo_labels": 0.19, "e035_catboost_tok_features": 0.12, "e033_logreg_tok_tunedC": 0.06, "e037_logreg_sparse_onehot": 0.06, "e034_gam_tok_features": 0.19, "e028_realmlp_tok_32ep": 0.06, "e026_realmlp_tok_features": 0.06, "e003_tabpfn_baseline": 0.06, "e012_xgb_te5_parts": 0.06}
+    fold 3: {"e043_xgb_tuned_shallow": 0.07, "e022_xgb_tok_downsample_bag": 0.07, "e042_xgb_pseudo_labels": 0.14, "e036_lgbm_tok_features": 0.07, "e035_catboost_tok_features": 0.14, "e037_logreg_sparse_onehot": 0.21, "e034_gam_tok_features": 0.07, "e015_gam_te5_parts": 0.07, "e028_realmlp_tok_32ep": 0.07, "e026_realmlp_tok_features": 0.07}
+    fold 4: {"e043_xgb_tuned_shallow": 0.08, "e042_xgb_pseudo_labels": 0.23, "e036_lgbm_tok_features": 0.08, "e035_catboost_tok_features": 0.15, "e037_logreg_sparse_onehot": 0.31, "e034_gam_tok_features": 0.08, "e028_realmlp_tok_32ep": 0.08}
+  nnlr_all:
+    fold 0: {"e022_xgb_tok_downsample_bag": 0.09, "e042_xgb_pseudo_labels": 0.11, "e036_lgbm_tok_features": 0.08, "e035_catboost_tok_features": 0.18, "e033_logreg_tok_tunedC": 0.07, "e037_logreg_sparse_onehot": 0.09, "e034_gam_tok_features": 0.11, "e028_realmlp_tok_32ep": 0.1, "e026_realmlp_tok_features": 0.07, "e003_tabpfn_baseline": 0.06, "e012_xgb_te5_parts": 0.06}
+    fold 1: {"e043_xgb_tuned_shallow": 0.03, "e022_xgb_tok_downsample_bag": 0.04, "e042_xgb_pseudo_labels": 0.12, "e036_lgbm_tok_features": 0.09, "e035_catboost_tok_features": 0.18, "e033_logreg_tok_tunedC": 0.07, "e037_logreg_sparse_onehot": 0.1, "e034_gam_tok_features": 0.09, "e015_gam_te5_parts": 0.03, "e028_realmlp_tok_32ep": 0.1, "e026_realmlp_tok_features": 0.06, "e003_tabpfn_baseline": 0.04, "e012_xgb_te5_parts": 0.05}
+    fold 2: {"e022_xgb_tok_downsample_bag": 0.13, "e042_xgb_pseudo_labels": 0.1, "e036_lgbm_tok_features": 0.05, "e035_catboost_tok_features": 0.2, "e033_logreg_tok_tunedC": 0.05, "e037_logreg_sparse_onehot": 0.08, "e034_gam_tok_features": 0.12, "e028_realmlp_tok_32ep": 0.08, "e026_realmlp_tok_features": 0.07, "e003_tabpfn_baseline": 0.07, "e012_xgb_te5_parts": 0.06}
+    fold 3: {"e043_xgb_tuned_shallow": 0.04, "e022_xgb_tok_downsample_bag": 0.11, "e042_xgb_pseudo_labels": 0.05, "e036_lgbm_tok_features": 0.05, "e035_catboost_tok_features": 0.18, "e033_logreg_tok_tunedC": 0.07, "e037_logreg_sparse_onehot": 0.1, "e034_gam_tok_features": 0.08, "e028_realmlp_tok_32ep": 0.1, "e026_realmlp_tok_features": 0.1, "e003_tabpfn_baseline": 0.04, "e012_xgb_te5_parts": 0.06}
+    fold 4: {"e043_xgb_tuned_shallow": 0.04, "e022_xgb_tok_downsample_bag": 0.04, "e042_xgb_pseudo_labels": 0.12, "e036_lgbm_tok_features": 0.12, "e035_catboost_tok_features": 0.19, "e033_logreg_tok_tunedC": 0.09, "e037_logreg_sparse_onehot": 0.11, "e034_gam_tok_features": 0.11, "e015_gam_te5_parts": 0.01, "e028_realmlp_tok_32ep": 0.06, "e003_tabpfn_baseline": 0.04, "e012_xgb_te5_parts": 0.08}

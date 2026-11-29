@@ -1,0 +1,106 @@
+  dec = raw[c].str.split(".").str[1].fillna("").str.len()
+  dec_o = raw_orig[c].str.split(".").str[1].fillna("").str.len()
+  dec = raw[c].str.split(".").str[1].fillna("").str.len()
+  dec_o = raw_orig[c].str.split(".").str[1].fillna("").str.len()
+  dec = raw[c].str.split(".").str[1].fillna("").str.len()
+  dec_o = raw_orig[c].str.split(".").str[1].fillna("").str.len()
+  dec = raw[c].str.split(".").str[1].fillna("").str.len()
+  dec_o = raw_orig[c].str.split(".").str[1].fillna("").str.len()
+  dec = raw[c].str.split(".").str[1].fillna("").str.len()
+  dec_o = raw_orig[c].str.split(".").str[1].fillna("").str.len()
+  dec = raw[c].str.split(".").str[1].fillna("").str.len()
+  dec_o = raw_orig[c].str.split(".").str[1].fillna("").str.len()
+  dec = raw[c].str.split(".").str[1].fillna("").str.len()
+  dec_o = raw_orig[c].str.split(".").str[1].fillna("").str.len()
+
+====================================================================================================
+1. SHAPES / TYPES / MISSING
+====================================================================================================
+train (699960, 26), test (299984, 25), original (20000, 26)
+fraud rate: train 1.6700%, original 1.6950%
+missing: train 0, test 0, original 0
+columns only in original: {'transaction_id'} | only in train: {'id'}
+                                dtype  n_unique_train  n_unique_test  n_unique_orig    min       max  orig_min   orig_max
+account_balance_usd           float64           43317          31803          19629  58.25  99701.39     52.05  127125.86
+amount_usd                    float64           13387          10510          12782   1.00   6872.69      1.00    6872.69
+auth_method                       str               5              5              5    NaN       NaN       NaN        NaN
+billing_shipping_mismatch        bool               2              2              2    NaN       NaN       NaN        NaN
+card_age_months                 int64              49             49             52  25.00     73.00     22.00      74.00
+card_type                         str               5              5              5    NaN       NaN       NaN        NaN
+channel                           str               5              5              5    NaN       NaN       NaN        NaN
+customer_age                    int64              64             64             64  18.00     81.00     18.00      81.00
+cvv_retry_count                 int64               4              4              4   0.00      3.00      0.00       3.00
+day_of_week                     int64               7              7              7   0.00      6.00      0.00       6.00
+device_type                       str               8              8              8    NaN       NaN       NaN        NaN
+distance_from_home_km         float64            4365           4108           6121   0.00     57.93      0.00     216.19
+hours_since_last_txn          float64            3633           3331           3296   0.01     51.98      0.01      87.05
+ip_country_mismatch              bool               2              2              2    NaN       NaN       NaN        NaN
+is_ai_generated_scam_attempt     bool               2              2              2    NaN       NaN       NaN        NaN
+is_foreign_transaction           bool               2              2              2    NaN       NaN       NaN        NaN
+is_new_merchant                  bool               2              2              2    NaN       NaN       NaN        NaN
+merchant_category                 str              12             12             12    NaN       NaN       NaN        NaN
+merchant_risk_score           float64             950            917            940   0.00    100.00      0.00     100.00
+prior_disputes                  int64               5              5              5   0.00      4.00      0.00       4.00
+time_of_day_hour                int64              24             24             24   0.00     23.00      0.00      23.00
+txn_count_last_24h              int64              12             11             13   0.00     11.00      0.00      12.00
+used_vpn                         bool               2              2              2    NaN       NaN       NaN        NaN
+velocity_score                float64             666            644            634   0.00     72.90      0.00      74.40
+
+====================================================================================================
+2. ID / ROW ORDER LEAKAGE
+====================================================================================================
+train id range 0..699959, test 699960..999943, ids contiguous: True
+AUC of id alone: 0.49855 (0.5 = no signal)
+fraud rate by id 5%-block: min 1.5629% max 1.8144% (expected noise std ~0.0685%)
+autocorrelation of target with previous row: -0.00089
+
+====================================================================================================
+3. DUPLICATES
+====================================================================================================
+train rows sharing exact features with another train row: 0
+test rows identical to a train row: 0
+train rows identical to an original row: 0, test rows: 0
+original rows duplicated within original: 0
+
+====================================================================================================
+4. ADVERSARIAL VALIDATION: can a model tell train from test?
+====================================================================================================
+train-vs-test AUC: 0.5011 (0.5 = same distribution)
+
+====================================================================================================
+5. SYNTHETIC vs ORIGINAL: can a model tell competition rows from original rows?
+====================================================================================================
+synthetic-vs-original AUC: 0.8991 (high = generator left fingerprints)
+most distinguishing features (gain share):
+amount_usd               0.366
+account_balance_usd      0.144
+distance_from_home_km    0.110
+merchant_category        0.075
+merchant_risk_score      0.045
+hours_since_last_txn     0.037
+velocity_score           0.029
+customer_age             0.026
+card_age_months          0.024
+prior_disputes           0.016
+
+====================================================================================================
+6. NUMBER FORMATTING ARTIFACTS (decimals, rounding)
+====================================================================================================
+amount_usd                   decimals train {1: np.float64(0.0812), 2: np.float64(0.9188)} | orig {1: np.float64(0.098), 2: np.float64(0.902)} | fraud rate by #dec {1: np.float64(0.0179), 2: np.float64(0.0166)}
+hours_since_last_txn         decimals train {1: np.float64(0.0794), 2: np.float64(0.9206)} | orig {1: np.float64(0.1009), 2: np.float64(0.8991)} | fraud rate by #dec {1: np.float64(0.0168), 2: np.float64(0.0167)}
+distance_from_home_km        decimals train {1: np.float64(0.0826), 2: np.float64(0.9174)} | orig {1: np.float64(0.1038), 2: np.float64(0.8962)} | fraud rate by #dec {1: np.float64(0.0178), 2: np.float64(0.0166)}
+account_balance_usd          decimals train {1: np.float64(0.113), 2: np.float64(0.887)} | orig {1: np.float64(0.0992), 2: np.float64(0.9008)} | fraud rate by #dec {1: np.float64(0.0175), 2: np.float64(0.0166)}
+merchant_risk_score          decimals train {1: np.float64(1.0), 2: np.float64(0.0)} | orig {1: np.float64(1.0)} | fraud rate by #dec {1: np.float64(0.0167), 2: np.float64(0.0)}
+
+(also check trailing zero: '12.30' style is dropped by float parsing; the raw strings show how values were written)
+amount_usd                   share of values ending with 0 after the dot: 0.0094
+hours_since_last_txn         share of values ending with 0 after the dot: 0.0041
+distance_from_home_km        share of values ending with 0 after the dot: 0.0073
+account_balance_usd          share of values ending with 0 after the dot: 0.0170
+velocity_score               share of values ending with 0 after the dot: 0.1596
+merchant_risk_score          share of values ending with 0 after the dot: 0.1036
+
+====================================================================================================
+7. TARGET COLUMN FORMAT
+====================================================================================================
+raw is_fraud strings in train: {'0.0': 688271, '1.0': 11689}

@@ -1,0 +1,67 @@
+{
+  "exp_id": "e005_catboost_tuned",
+  "description": "CatBoost tuned (t001), raw features, fixed 2650 iterations",
+  "author": "bpugnaire",
+  "created_at_utc": "2026-11-02T08:58:43+00:00",
+  "script": "/tmp/s6e11_src/experiments/e005_catboost_tuned.py",
+  "git": {
+    "commit": "9a644ab",
+    "dirty": true
+  },
+  "seed": 42,
+  "config": {
+    "iterations": 2650,
+    "learning_rate": 0.05,
+    "depth": 4,
+    "l2_leaf_reg": 1.705196038356554,
+    "random_strength": 0.4969635289385145,
+    "bagging_temperature": 0.015457273703162546,
+    "border_count": 128,
+    "min_data_in_leaf": 2
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "cv_auc_pooled": 0.946285,
+  "fold_aucs": [
+    0.942816,
+    0.946747,
+    0.94603,
+    0.950299,
+    0.945851
+  ],
+  "fold_auc_std": 0.002391,
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "runtime_s": 452,
+  "public_lb": null,
+  "fold_seconds": [
+    93,
+    93,
+    91,
+    88,
+    87
+  ]
+}

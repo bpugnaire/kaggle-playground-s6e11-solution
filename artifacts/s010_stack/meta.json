@@ -1,0 +1,32 @@
+{
+  "exp_id": "s010_stack",
+  "kind": "stack",
+  "members": [
+    "e059_xgb_glm_boost_bag5",
+    "e062_glm_pooled_tokens",
+    "e063_lgbm_pooled_tokens",
+    "e064_glm_boost_v2"
+  ],
+  "stacker": "non-negative LR on logits",
+  "weights": {
+    "e059_xgb_glm_boost_bag5": 0.137,
+    "e062_glm_pooled_tokens": 0.2961,
+    "e063_lgbm_pooled_tokens": 0.3131,
+    "e064_glm_boost_v2": 0.2646
+  },
+  "cv_auc_pooled": 0.9519013399895934,
+  "fold_aucs": [
+    0.9487642381800533,
+    0.9525628333361277,
+    0.9524892086645677,
+    0.9550322194240048,
+    0.9509249508347524
+  ],
+  "test_sources": {
+    "e059_xgb_glm_boost_bag5": "test_preds.npy",
+    "e062_glm_pooled_tokens": "test_preds.npy",
+    "e063_lgbm_pooled_tokens": "test_preds.npy",
+    "e064_glm_boost_v2": "test_preds.npy"
+  },
+  "created_at_utc": "2026-11-07T23:48:04+00:00"
+}

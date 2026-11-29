@@ -1,0 +1,9 @@
+outer fold 0: picked s013_stack (inner CV 0.95287); held-out AUC 0.94889
+outer fold 1: picked s013_stack (inner CV 0.95184); held-out AUC 0.95278
+outer fold 2: picked s012_stack (inner CV 0.95195); held-out AUC 0.95251
+outer fold 3: picked s013_stack (inner CV 0.95130); held-out AUC 0.95510
+outer fold 4: picked s012_stack (inner CV 0.95229); held-out AUC 0.95110
+
+nested CV (choose the stack inside the 4 training folds): 0.95203  vs s013 as reported 0.95204  -> selection optimism +1.6e-5
+
+s013 - s005 on all OOF rows: +81.8e-5; on random 60k-row subsets: mean +80.6e-5, std 36.6e-5, 5-95% [+20.5, +138.6]e-5; P(gain <= +16e-5) = 0.030

@@ -1,0 +1,41 @@
+{
+  "exp_id": "s019_stack",
+  "kind": "stack",
+  "members": [
+    "e062_glm_pooled_tokens",
+    "e067_lgbm_pooled_bag5",
+    "e068_glm_boost_v2_treebag5",
+    "e066_glm_soft_pseudo_te",
+    "e035_catboost_tok_features",
+    "e042_xgb_pseudo_labels",
+    "e073_catboost_native_ctr"
+  ],
+  "stacker": "non-negative LR on logits",
+  "weights": {
+    "e062_glm_pooled_tokens": 0.0,
+    "e067_lgbm_pooled_bag5": 0.2676,
+    "e068_glm_boost_v2_treebag5": 0.2167,
+    "e066_glm_soft_pseudo_te": 0.3235,
+    "e035_catboost_tok_features": 0.1137,
+    "e042_xgb_pseudo_labels": 0.0655,
+    "e073_catboost_native_ctr": 0.023
+  },
+  "cv_auc_pooled": 0.9520576085775604,
+  "fold_aucs": [
+    0.9489176172308629,
+    0.9528215652532467,
+    0.9526605821667926,
+    0.9551169025554123,
+    0.9510402241704861
+  ],
+  "test_sources": {
+    "e062_glm_pooled_tokens": "test_preds.npy",
+    "e067_lgbm_pooled_bag5": "test_preds.npy",
+    "e068_glm_boost_v2_treebag5": "test_preds.npy",
+    "e066_glm_soft_pseudo_te": "test_preds.npy",
+    "e035_catboost_tok_features": "test_preds.npy",
+    "e042_xgb_pseudo_labels": "test_preds.npy",
+    "e073_catboost_native_ctr": "test_preds.npy"
+  },
+  "created_at_utc": "2026-11-16T13:55:38+00:00"
+}

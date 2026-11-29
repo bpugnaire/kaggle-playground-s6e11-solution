@@ -1,0 +1,64 @@
+{
+  "exp_id": "e024_realmlp_raw",
+  "description": "RealMLP-TD (pytabkit), raw features, 32 epochs, batch 2048",
+  "author": "bpugnaire",
+  "created_at_utc": "2026-11-02T15:18:31+00:00",
+  "script": "/Users/bpugnaire/Dev/github/kaggle-playground-s6-e11/experiments/e024_realmlp_raw.py",
+  "git": {
+    "commit": "42f2bef",
+    "dirty": false
+  },
+  "seed": 42,
+  "config": {
+    "package": "pytabkit==1.8.0",
+    "model": "RealMLP_TD_Classifier",
+    "n_epochs": 32,
+    "batch_size": 2048,
+    "val_metric_name": "1-auc_ovr"
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "cv_auc_pooled": 0.942107,
+  "fold_aucs": [
+    0.940104,
+    0.943843,
+    0.943277,
+    0.947147,
+    0.943331
+  ],
+  "fold_auc_std": 0.002237,
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "runtime_s": 334,
+  "public_lb": null,
+  "fold_seconds": [
+    64,
+    67,
+    68,
+    67,
+    67
+  ]
+}

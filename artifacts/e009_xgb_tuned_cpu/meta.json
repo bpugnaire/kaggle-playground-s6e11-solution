@@ -1,0 +1,72 @@
+{
+  "exp_id": "e009_xgb_tuned_cpu",
+  "description": "control: e004 tuned XGBoost re-run on CPU (parent for e006/e007)",
+  "author": "bpugnaire",
+  "created_at_utc": "2026-11-02T10:24:26+00:00",
+  "script": "/Users/bpugnaire/Dev/github/kaggle-playground-s6-e11/experiments/e009_xgb_tuned_cpu.py",
+  "git": {
+    "commit": "18d1bea",
+    "dirty": false
+  },
+  "seed": 42,
+  "config": {
+    "n_estimators": 1100,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "min_child_weight": 5.672080176446556,
+    "subsample": 0.7653388598325903,
+    "colsample_bytree": 0.957655893846323,
+    "reg_lambda": 0.004590511054773704,
+    "reg_alpha": 0.14640106561491475,
+    "gamma": 0.9528447400482888,
+    "max_bin": 512,
+    "tree_method": "hist",
+    "enable_categorical": true,
+    "device": "cpu"
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "cv_auc_pooled": 0.947339,
+  "fold_aucs": [
+    0.94444,
+    0.948078,
+    0.946344,
+    0.950909,
+    0.947051
+  ],
+  "fold_auc_std": 0.002134,
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "runtime_s": 35,
+  "public_lb": null,
+  "fold_seconds": [
+    7,
+    7,
+    7,
+    7,
+    7
+  ]
+}

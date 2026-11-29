@@ -1,0 +1,61 @@
+{
+  "exp_id": "e001_lgbm_baseline",
+  "description": "LightGBM, raw features, fixed 1000 trees",
+  "author": "bpugnaire",
+  "created_at_utc": "2026-11-01T21:42:32+00:00",
+  "script": "/Users/bpugnaire/Dev/github/kaggle-playground-s6-e11/experiments/e001_lgbm_baseline.py",
+  "git": {
+    "commit": "faf749c",
+    "dirty": true
+  },
+  "seed": 42,
+  "config": {
+    "n_estimators": 1000,
+    "learning_rate": 0.03,
+    "num_leaves": 63,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "verbose": -1
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "cv_auc_pooled": 0.945476,
+  "fold_aucs": [
+    0.942091,
+    0.946534,
+    0.945482,
+    0.948672,
+    0.944748
+  ],
+  "fold_auc_std": 0.002159,
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "runtime_s": 137,
+  "public_lb": null
+}

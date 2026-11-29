@@ -1,0 +1,30 @@
+seed 1 e051: CV 0.95087  folds [0.9478  0.95138 0.95141 0.95398 0.94988]
+  GLM alone on valid: AUC 0.94740
+  GLM alone on valid: AUC 0.95103
+  GLM alone on valid: AUC 0.95111
+  GLM alone on valid: AUC 0.95381
+  GLM alone on valid: AUC 0.94959
+seed 1 e053: CV 0.95092  folds [0.94781 0.95152 0.95139 0.95416 0.94984]
+seed 2 e051: CV 0.95089  folds [0.94778 0.95145 0.95138 0.95402 0.94994]
+  GLM alone on valid: AUC 0.94740
+  GLM alone on valid: AUC 0.95103
+  GLM alone on valid: AUC 0.95111
+  GLM alone on valid: AUC 0.95381
+  GLM alone on valid: AUC 0.94959
+seed 2 e053: CV 0.95096  folds [0.94782 0.95151 0.95152 0.95421 0.94986]
+seed 3 e051: CV 0.95088  folds [0.94782 0.9514  0.95139 0.954   0.94995]
+  GLM alone on valid: AUC 0.94740
+  GLM alone on valid: AUC 0.95103
+  GLM alone on valid: AUC 0.95111
+  GLM alone on valid: AUC 0.95381
+  GLM alone on valid: AUC 0.94959
+seed 3 e053: CV 0.95094  folds [0.94778 0.95149 0.95154 0.95416 0.94987]
+
+e053 - e051 per seed (pooled CV and per fold):
+           cv       f0       f1       f2       f3       f4
+seed                                                      
+1     0.00005  0.00001  0.00014 -0.00002  0.00018 -0.00004
+2     0.00007  0.00005  0.00006  0.00014  0.00019 -0.00007
+3     0.00006 -0.00004  0.00009  0.00015  0.00016 -0.00008
+
+mean gap +0.00006, seed-folds won 10/15, seed-to-seed std of a single model's CV: e051 0.00001, e053 0.00002

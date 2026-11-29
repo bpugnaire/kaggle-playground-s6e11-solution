@@ -1,0 +1,170 @@
+
+====================================================================================================
+1. NEAR-COPIES: for rows whose account_balance_usd matches exactly ONE original row, how much of the row matches it?
+====================================================================================================
+                              match_rate_same_balance  match_rate_random_orig_row
+amount_usd                                      0.000                       0.000
+hours_since_last_txn                            0.001                       0.000
+txn_count_last_24h                              0.179                       0.175
+distance_from_home_km                           0.000                       0.000
+card_age_months                                 0.044                       0.045
+customer_age                                    0.016                       0.016
+cvv_retry_count                                 0.769                       0.775
+velocity_score                                  0.006                       0.006
+time_of_day_hour                                0.042                       0.041
+day_of_week                                     0.142                       0.142
+merchant_risk_score                             0.002                       0.002
+prior_disputes                                  0.682                       0.672
+merchant_category                               0.153                       0.116
+card_type                                       0.342                       0.339
+auth_method                                     0.234                       0.220
+channel                                         0.262                       0.260
+device_type                                     0.195                       0.192
+is_foreign_transaction                          0.919                       0.922
+is_new_merchant                                 0.681                       0.687
+used_vpn                                        0.889                       0.884
+ip_country_mismatch                             0.926                       0.928
+billing_shipping_mismatch                       0.946                       0.944
+is_ai_generated_scam_attempt                    0.977                       0.978
+label agreement with the matched original row: 0.9652 | fraud rate given matched orig row is fraud: 0.0245 (n=938) vs base 0.0167
+number of other columns equal to the matched row: mean 8.41 vs random 8.35
+
+====================================================================================================
+2. NOVEL VALUES (value never seen in the original) as a fraud signal
+====================================================================================================
+share novel per column: {'amount_usd': 0.0264, 'hours_since_last_txn': 0.0044, 'distance_from_home_km': 0.0046, 'account_balance_usd': 0.1517, 'velocity_score': 0.0003, 'merchant_risk_score': 0.0001}
+     mean    size
+0  0.0164  572776
+1  0.0178  123201
+2  0.0235    3952
+3  0.0323      31
+AUC of #novel columns: 0.5074
+
+amount_usd: fraud rate by decile, novel vs copied value
+dec         0       1       2       3       4       5       6       7       8       9
+novel                                                                                
+False  0.0162  0.0150  0.0158  0.0136  0.0145  0.0120  0.0141  0.0165  0.0197  0.0295
+True   0.0210  0.0093  0.0095  0.0303  0.0349  0.0102  0.0116  0.0207  0.0221  0.0277
+
+account_balance_usd: fraud rate by decile, novel vs copied value
+dec         0       1       2       3       4       5       6       7       8       9
+novel                                                                                
+False  0.0165  0.0163  0.0159  0.0162  0.0168  0.0164  0.0170  0.0144  0.0175  0.0189
+True   0.0173  0.0167  0.0167  0.0165  0.0196  0.0168  0.0167  0.0158  0.0161  0.0196
+
+====================================================================================================
+3. ORIGINAL VALUE COUNT per value, split by original label (naive-Bayes style)
+====================================================================================================
+amount_usd               rows whose value appears in an ORIGINAL FRAUD row: 5.03% -> fraud rate 0.0166 vs 0.0167
+hours_since_last_txn     rows whose value appears in an ORIGINAL FRAUD row: 23.72% -> fraud rate 0.0199 vs 0.0157
+distance_from_home_km    rows whose value appears in an ORIGINAL FRAUD row: 12.59% -> fraud rate 0.0162 vs 0.0168
+account_balance_usd      rows whose value appears in an ORIGINAL FRAUD row: 1.62% -> fraud rate 0.0200 vs 0.0166
+velocity_score           rows whose value appears in an ORIGINAL FRAUD row: 55.20% -> fraud rate 0.0168 vs 0.0166
+merchant_risk_score      rows whose value appears in an ORIGINAL FRAUD row: 39.55% -> fraud rate 0.0209 vs 0.0139
+
+====================================================================================================
+4. GPT-2 TOKENIZATION FINGERPRINTS
+====================================================================================================
+
+-- amount_usd: #tokens share train {3: 0.929, 4: 0.071, 5: 0.0} | orig {3: 0.948, 4: 0.052}
+   fraud rate by #tokens: {3: 0.016, 4: 0.0257, 5: 0.1667}
+   integer part is a single GPT-2 token: train 0.929 vs orig 0.948; fraud 0.0160 vs 0.0257
+
+-- hours_since_last_txn: #tokens share train {3: 1.0} | orig {3: 1.0}
+   fraud rate by #tokens: {3: 0.0167}
+   integer part is a single GPT-2 token: train 1.000 vs orig 1.000; fraud 0.0167 vs nan
+
+-- distance_from_home_km: #tokens share train {3: 1.0} | orig {3: 1.0}
+   fraud rate by #tokens: {3: 0.0167}
+   integer part is a single GPT-2 token: train 1.000 vs orig 1.000; fraud 0.0167 vs nan
+
+-- account_balance_usd: #tokens share train {3: 0.0, 4: 0.982, 5: 0.018} | orig {3: 0.124, 4: 0.87, 5: 0.007}
+   fraud rate by #tokens: {3: 0.0394, 4: 0.0167, 5: 0.019}
+   integer part is a single GPT-2 token: train 0.000 vs orig 0.124; fraud 0.0394 vs 0.0167
+
+-- velocity_score: #tokens share train {3: 1.0} | orig {3: 1.0}
+   fraud rate by #tokens: {3: 0.0167}
+   integer part is a single GPT-2 token: train 1.000 vs orig 1.000; fraud 0.0167 vs nan
+
+-- merchant_risk_score: #tokens share train {3: 1.0} | orig {3: 1.0}
+   fraud rate by #tokens: {3: 0.0167}
+   integer part is a single GPT-2 token: train 1.000 vs orig 1.000; fraud 0.0167 vs nan
+
+-- customer_age: #tokens share train {1: 1.0} | orig {1: 1.0}
+   fraud rate by #tokens: {1: 0.0167}
+   integer part is a single GPT-2 token: train 1.000 vs orig 1.000; fraud 0.0167 vs nan
+
+-- card_age_months: #tokens share train {1: 1.0} | orig {1: 1.0}
+   fraud rate by #tokens: {1: 0.0167}
+   integer part is a single GPT-2 token: train 1.000 vs orig 1.000; fraud 0.0167 vs nan
+
+====================================================================================================
+5. CUSTOMER_AGE SAW-TOOTH: generated share vs original share per age, and fraud rate
+====================================================================================================
+              share_ratio_train/orig  fraud_train  fraud_orig  n_train  single_token
+customer_age                                                                        
+18                             0.513        0.002       0.000     5381          True
+19                             0.959        0.002       0.021    11005          True
+20                             0.890        0.002       0.016     9689          True
+21                             1.224        0.007       0.006    15163          True
+22                             0.312        0.006       0.018     3079          True
+23                             0.989        0.006       0.029    10798          True
+24                             1.081        0.003       0.006    12296          True
+25                             0.332        0.001       0.021     3286          True
+26                             0.810        0.006       0.017     8448          True
+27                             1.232        0.011       0.018    14659          True
+28                             1.012        0.002       0.023    11020          True
+29                             1.205        0.006       0.009    13912          True
+30                             0.146        0.000       0.007     1370          True
+31                             0.591        0.003       0.024     6002          True
+32                             0.372        0.000       0.003     3761          True
+33                             1.180        0.009       0.015    13505          True
+34                             0.721        0.013       0.020     7672          True
+35                             1.001        0.012       0.013    10789          True
+36                             0.206        0.031       0.007     2004          True
+37                             0.545        0.010       0.014     5432          True
+38                             1.070        0.014       0.003    11349          True
+39                             0.573        0.029       0.024     5816          True
+40                             1.207        0.014       0.024    14106          True
+41                             1.071        0.013       0.017    11204          True
+42                             1.234        0.013       0.009    14387          True
+43                             1.291        0.015       0.012    15492          True
+44                             1.151        0.015       0.013    12529          True
+45                             1.219        0.011       0.006    13824          True
+46                             0.661        0.023       0.021     6665          True
+47                             1.259        0.017       0.018    14316          True
+48                             1.200        0.014       0.009    13652          True
+49                             1.041        0.021       0.019    11362          True
+50                             1.160        0.015       0.006    12990          True
+51                             1.044        0.017       0.013    11141          True
+52                             1.142        0.014       0.025    12545          True
+53                             1.132        0.018       0.016    12322          True
+54                             1.169        0.019       0.019    12892          True
+55                             1.262        0.016       0.027    14624          True
+56                             1.181        0.020       0.013    13017          True
+57                             1.241        0.015       0.006    13763          True
+58                             1.255        0.017       0.025    13797          True
+59                             1.222        0.015       0.022    13384          True
+60                             1.190        0.013       0.018    13780          True
+61                             1.193        0.014       0.003    12781          True
+62                             1.287        0.022       0.020    15767          True
+63                             1.085        0.020       0.029    11809          True
+64                             1.064        0.012       0.016    11585          True
+65                             0.725        0.031       0.027     7514          True
+66                             1.153        0.022       0.013    12514          True
+67                             1.155        0.018       0.016    12853          True
+68                             1.056        0.023       0.039    11388          True
+69                             0.943        0.027       0.026    10063          True
+70                             0.363        0.067       0.046     3622          True
+71                             0.905        0.033       0.020     9689          True
+72                             1.169        0.025       0.022    12974          True
+73                             0.842        0.035       0.003     8752          True
+74                             1.139        0.020       0.012    12755          True
+75                             1.300        0.022       0.008    16420          True
+76                             0.917        0.032       0.030     9592          True
+77                             0.672        0.049       0.027     6891          True
+78                             1.220        0.024       0.009    13751          True
+79                             1.325        0.031       0.031    16513          True
+80                             1.162        0.019       0.012    13014          True
+81                             1.052        0.025       0.022    11485          True
+corr(share ratio, fraud rate train): -0.037

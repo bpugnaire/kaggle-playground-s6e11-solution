@@ -1,0 +1,18 @@
+{
+  "model": "xgb",
+  "inner_valid_auc": 0.9516924334396403,
+  "params": {
+    "max_depth": 3,
+    "min_child_weight": 5.672080176446556,
+    "subsample": 0.7653388598325903,
+    "colsample_bytree": 0.957655893846323,
+    "reg_lambda": 0.004590511054773704,
+    "reg_alpha": 0.14640106561491475,
+    "gamma": 0.9528447400482888,
+    "max_bin": 512
+  },
+  "learning_rate": 0.05,
+  "best_iteration": 907,
+  "n_trials": 1195,
+  "tuned_on": "fold 0 training rows, stratified 80/20 inner split (random_state=0)"
+}

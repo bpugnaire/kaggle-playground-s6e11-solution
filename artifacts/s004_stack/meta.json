@@ -1,0 +1,46 @@
+{
+  "exp_id": "s004_stack",
+  "kind": "stack",
+  "members": [
+    "e043_xgb_tuned_shallow",
+    "e022_xgb_tok_downsample_bag",
+    "e042_xgb_pseudo_labels",
+    "e036_lgbm_tok_features",
+    "e035_catboost_tok_features",
+    "e033_logreg_tok_tunedC",
+    "e037_logreg_sparse_onehot",
+    "e034_gam_tok_features",
+    "e015_gam_te5_parts",
+    "e028_realmlp_tok_32ep",
+    "e026_realmlp_tok_features",
+    "e003_tabpfn_baseline",
+    "e002_tabicl_baseline",
+    "e012_xgb_te5_parts"
+  ],
+  "stacker": "non-negative LR on logits",
+  "weights": {
+    "e043_xgb_tuned_shallow": 0.0235,
+    "e022_xgb_tok_downsample_bag": 0.0508,
+    "e042_xgb_pseudo_labels": 0.107,
+    "e036_lgbm_tok_features": 0.0891,
+    "e035_catboost_tok_features": 0.2001,
+    "e033_logreg_tok_tunedC": 0.0746,
+    "e037_logreg_sparse_onehot": 0.1009,
+    "e034_gam_tok_features": 0.0994,
+    "e015_gam_te5_parts": 0.0039,
+    "e028_realmlp_tok_32ep": 0.0949,
+    "e026_realmlp_tok_features": 0.0619,
+    "e003_tabpfn_baseline": 0.0435,
+    "e002_tabicl_baseline": 0.0,
+    "e012_xgb_te5_parts": 0.0532
+  },
+  "cv_auc_pooled": 0.9511965021734968,
+  "fold_aucs": [
+    0.9481036718914302,
+    0.9518953361239223,
+    0.9514731602324038,
+    0.9544603923378737,
+    0.9503848636101949
+  ],
+  "created_at_utc": "2026-11-03T22:00:24+00:00"
+}

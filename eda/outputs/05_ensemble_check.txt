@@ -1,0 +1,11 @@
+start: e022_xgb_tok_downsample_bag  CV 0.95055
++ e033_logreg_tok_tunedC       CV 0.95107 (+0.00052, better on 5/5 folds, rank-corr with current set 0.980)
++ e028_realmlp_tok_32ep        CV 0.95111 (+0.00004, better on 3/5 folds, rank-corr with current set 0.971)
++ e035_catboost_tok_features   CV 0.95114 (+0.00004, better on 4/5 folds, rank-corr with current set 0.989)
+stop: best next candidate e036_lgbm_tok_features adds only +0.00001
+
+final stack: CV 0.95114, folds [0.94789 0.95184 0.95159 0.95438 0.95032]
+  e022_xgb_tok_downsample_bag  single CV 0.95058  weight +0.268
+  e033_logreg_tok_tunedC       single CV 0.95051  weight +0.298
+  e028_realmlp_tok_32ep        single CV 0.94971  weight +0.139
+  e035_catboost_tok_features   single CV 0.95025  weight +0.307

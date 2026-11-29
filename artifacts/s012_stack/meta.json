@@ -1,0 +1,53 @@
+{
+  "exp_id": "s012_stack",
+  "kind": "stack",
+  "members": [
+    "e059_xgb_glm_boost_bag5",
+    "e062_glm_pooled_tokens",
+    "e063_lgbm_pooled_tokens",
+    "e064_glm_boost_v2",
+    "e065_realmlp_pooled",
+    "e066_glm_soft_pseudo_te",
+    "e035_catboost_tok_features",
+    "e042_xgb_pseudo_labels",
+    "e028_realmlp_tok_32ep",
+    "e003_tabpfn_baseline",
+    "e002_tabicl_baseline"
+  ],
+  "stacker": "non-negative LR on logits",
+  "weights": {
+    "e059_xgb_glm_boost_bag5": 0.0,
+    "e062_glm_pooled_tokens": 0.0222,
+    "e063_lgbm_pooled_tokens": 0.2142,
+    "e064_glm_boost_v2": 0.2224,
+    "e065_realmlp_pooled": 0.0157,
+    "e066_glm_soft_pseudo_te": 0.3084,
+    "e035_catboost_tok_features": 0.1215,
+    "e042_xgb_pseudo_labels": 0.0798,
+    "e028_realmlp_tok_32ep": 0.0,
+    "e003_tabpfn_baseline": 0.0234,
+    "e002_tabicl_baseline": 0.0
+  },
+  "cv_auc_pooled": 0.9520308441705199,
+  "fold_aucs": [
+    0.9488753231332318,
+    0.9527612610698476,
+    0.95250924377249,
+    0.9551609219992607,
+    0.9511045272967967
+  ],
+  "test_sources": {
+    "e059_xgb_glm_boost_bag5": "test_preds.npy",
+    "e062_glm_pooled_tokens": "test_preds.npy",
+    "e063_lgbm_pooled_tokens": "test_preds.npy",
+    "e064_glm_boost_v2": "test_preds.npy",
+    "e065_realmlp_pooled": "test_preds.npy",
+    "e066_glm_soft_pseudo_te": "test_preds.npy",
+    "e035_catboost_tok_features": "test_preds.npy",
+    "e042_xgb_pseudo_labels": "test_preds.npy",
+    "e028_realmlp_tok_32ep": "test_preds.npy",
+    "e003_tabpfn_baseline": "test_preds.npy",
+    "e002_tabicl_baseline": "test_preds.npy"
+  },
+  "created_at_utc": "2026-11-08T00:44:13+00:00"
+}

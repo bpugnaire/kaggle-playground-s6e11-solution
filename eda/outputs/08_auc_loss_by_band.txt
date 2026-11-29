@@ -1,0 +1,23 @@
+AUC 0.95114; lost AUC = 0.04886
+
+Lost AUC by the FRAUD's score band (a fraud loses AUC for every non-fraud ranked above it):
+                rows  frauds  fraud_rate  share_of_lost_auc
+band                                                       
+0.0%-50.0%    349980     134       0.000              0.149
+50.0%-75.0%   174990     521       0.003              0.306
+75.0%-90.0%   104994    1229       0.012              0.310
+90.0%-95.0%    34998    1252       0.036              0.131
+95.0%-98.0%    20998    2065       0.098              0.078
+98.0%-99.0%     7000    1800       0.257              0.021
+99.0%-99.5%     3500    1704       0.487              0.005
+99.5%-100.0%    3500    2984       0.853              0.001 
+
+AUC inside each band (can we re-order rows the model scores alike?):
+    0.0%- 50.0%: rows 349980 frauds   134 within-band AUC 0.7219
+   50.0%- 75.0%: rows 174990 frauds   521 within-band AUC 0.6165
+   75.0%- 90.0%: rows 104994 frauds  1229 within-band AUC 0.6248
+   90.0%- 95.0%: rows  34998 frauds  1252 within-band AUC 0.5685
+   95.0%- 98.0%: rows  20998 frauds  2065 within-band AUC 0.6144
+   98.0%- 99.0%: rows   7000 frauds  1800 within-band AUC 0.5797
+   99.0%- 99.5%: rows   3500 frauds  1704 within-band AUC 0.5893
+   99.5%-100.0%: rows   3500 frauds  2984 within-band AUC 0.7298

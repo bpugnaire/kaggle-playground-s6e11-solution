@@ -1,0 +1,73 @@
+{
+  "exp_id": "e010_gam_te5",
+  "description": "e008 GAM + target encoding of 5 cols",
+  "author": "bpugnaire",
+  "created_at_utc": "2026-11-02T10:35:25+00:00",
+  "script": "/Users/bpugnaire/Dev/github/kaggle-playground-s6-e11/experiments/e010_gam_te5.py",
+  "git": {
+    "commit": "94fad16",
+    "dirty": false
+  },
+  "seed": 42,
+  "config": {
+    "spline_n_knots": 12,
+    "spline_degree": 3,
+    "spline_knots": "quantile",
+    "onehot_max_unique": 25,
+    "C": 1.0,
+    "max_iter": 2000,
+    "te_cols": [
+      "amount_usd",
+      "hours_since_last_txn",
+      "account_balance_usd",
+      "merchant_risk_score",
+      "customer_age"
+    ],
+    "te_smoothing": 20
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "cv_auc_pooled": 0.948428,
+  "fold_aucs": [
+    0.945542,
+    0.948307,
+    0.949191,
+    0.951732,
+    0.947499
+  ],
+  "fold_auc_std": 0.002035,
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "runtime_s": 44,
+  "public_lb": null,
+  "fold_seconds": [
+    9,
+    9,
+    9,
+    9,
+    8
+  ]
+}

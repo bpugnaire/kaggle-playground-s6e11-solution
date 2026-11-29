@@ -1,0 +1,12 @@
+quiet zone = s003 rank 50-95%: 314982 rows, 3002 frauds; s003 stack CV 0.95114
+
+e038_cascade_quiet_zone  CV 0.95036 vs s003_stack 0.95114  Δ -0.00073 (0/5)  folds [-0.00065 -0.00081 -0.00061 -0.00071 -0.00089]
+    quiet-zone AUC 0.7657 vs parent 0.7714   | stack + it: 0.95116 (+0.00002)
+e039_xgb_rank_pairwise  CV 0.94932 vs e017_xgb_parts_gpt2tok 0.95022  Δ -0.00088 (0/5)  folds [-0.00106 -0.0005  -0.00067 -0.00139 -0.00079]
+    quiet-zone AUC 0.7619 vs parent 0.7664   | stack + it: 0.95112 (-0.00002)
+e040_xgb_ratio_features  CV 0.95021 vs e017_xgb_parts_gpt2tok 0.95022  Δ -0.00002 (2/5)  folds [ 2.9e-04 -9.0e-05 -3.5e-04 -3.1e-04  3.7e-04]
+    quiet-zone AUC 0.7666 vs parent 0.7664   | stack + it: 0.95116 (+0.00002)
+e041_xgb_isoforest  CV 0.95003 vs e017_xgb_parts_gpt2tok 0.95022  Δ -0.00020 (2/5)  folds [ 1.3e-04 -4.4e-04 -2.5e-04 -4.4e-04  1.0e-05]
+    quiet-zone AUC 0.7661 vs parent 0.7664   | stack + it: 0.95115 (+0.00001)
+e042_xgb_pseudo_labels  CV 0.95044 vs e017_xgb_parts_gpt2tok 0.95022  Δ +0.00021 (5/5)  folds [4.3e-04 1.0e-05 2.5e-04 1.9e-04 1.6e-04]
+    quiet-zone AUC 0.7681 vs parent 0.7664   | stack + it: 0.95119 (+0.00004)

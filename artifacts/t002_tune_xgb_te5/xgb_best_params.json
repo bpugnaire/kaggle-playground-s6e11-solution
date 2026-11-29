@@ -1,0 +1,20 @@
+{
+  "model": "xgb",
+  "features": "raw + TE of amount_usd, hours_since_last_txn, account_balance_usd, merchant_risk_score, customer_age",
+  "inner_valid_auc": 0.9524621539899506,
+  "e004_settings_auc": 0.9516666409300008,
+  "params": {
+    "max_depth": 2,
+    "min_child_weight": 9.477579832500245,
+    "subsample": 0.5570453487522549,
+    "colsample_bytree": 0.8603573860866495,
+    "reg_lambda": 1.9442095561092316,
+    "reg_alpha": 1.2860576439622682,
+    "gamma": 3.5044142401659024,
+    "max_bin": 512
+  },
+  "learning_rate": 0.05,
+  "best_iteration": 1003,
+  "n_trials": 107,
+  "tuned_on": "fold 0 training rows, stratified 80/20 inner split (random_state=0)"
+}

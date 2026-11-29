@@ -1,0 +1,65 @@
+{
+  "exp_id": "e008_gam_splines",
+  "description": "GAM: logistic regression on splines (numeric) + one-hot, no interactions",
+  "author": "bpugnaire",
+  "created_at_utc": "2026-11-02T10:26:29+00:00",
+  "script": "/Users/bpugnaire/Dev/github/kaggle-playground-s6-e11/experiments/e008_gam_splines.py",
+  "git": {
+    "commit": "18d1bea",
+    "dirty": true
+  },
+  "seed": 42,
+  "config": {
+    "spline_n_knots": 12,
+    "spline_degree": 3,
+    "spline_knots": "quantile",
+    "onehot_max_unique": 25,
+    "C": 1.0,
+    "max_iter": 2000
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "cv_auc_pooled": 0.94516,
+  "fold_aucs": [
+    0.942345,
+    0.945248,
+    0.944871,
+    0.949016,
+    0.944385
+  ],
+  "fold_auc_std": 0.002167,
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "runtime_s": 30,
+  "public_lb": null,
+  "fold_seconds": [
+    6,
+    6,
+    6,
+    6,
+    6
+  ]
+}

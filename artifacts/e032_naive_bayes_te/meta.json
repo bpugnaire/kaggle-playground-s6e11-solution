@@ -1,0 +1,62 @@
+{
+  "exp_id": "e032_naive_bayes_te",
+  "description": "Naive Bayes: sum of per-column fraud log-odds (smoothed rate per exact value), no training",
+  "author": "bpugnaire",
+  "created_at_utc": "2026-11-02T16:27:27+00:00",
+  "script": "/Users/bpugnaire/Dev/github/kaggle-playground-s6-e11/experiments/e032_naive_bayes_te.py",
+  "git": {
+    "commit": "8de92af",
+    "dirty": false
+  },
+  "seed": 42,
+  "config": {
+    "model": "naive Bayes via per-value fraud rates",
+    "smoothing": 20,
+    "columns": "all 24 raw columns"
+  },
+  "features": [
+    "amount_usd",
+    "hours_since_last_txn",
+    "txn_count_last_24h",
+    "distance_from_home_km",
+    "card_age_months",
+    "customer_age",
+    "account_balance_usd",
+    "cvv_retry_count",
+    "velocity_score",
+    "time_of_day_hour",
+    "day_of_week",
+    "merchant_risk_score",
+    "prior_disputes",
+    "merchant_category",
+    "card_type",
+    "auth_method",
+    "channel",
+    "device_type",
+    "is_foreign_transaction",
+    "is_new_merchant",
+    "used_vpn",
+    "ip_country_mismatch",
+    "billing_shipping_mismatch",
+    "is_ai_generated_scam_attempt"
+  ],
+  "cv_auc_pooled": 0.925783,
+  "fold_aucs": [
+    0.921487,
+    0.925097,
+    0.928359,
+    0.927973,
+    0.926092
+  ],
+  "fold_auc_std": 0.002468,
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "runtime_s": 22,
+  "public_lb": null,
+  "fold_seconds": [
+    4,
+    4,
+    4,
+    4,
+    4
+  ]
+}

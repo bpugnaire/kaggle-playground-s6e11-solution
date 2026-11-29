@@ -1,0 +1,16 @@
+{
+  "model": "catboost",
+  "inner_valid_auc": 0.9505298936716354,
+  "params": {
+    "depth": 4,
+    "l2_leaf_reg": 1.705196038356554,
+    "random_strength": 0.4969635289385145,
+    "bagging_temperature": 0.015457273703162546,
+    "border_count": 128,
+    "min_data_in_leaf": 2
+  },
+  "learning_rate": 0.05,
+  "best_iteration": 2213,
+  "n_trials": 81,
+  "tuned_on": "fold 0 training rows, stratified 80/20 inner split (random_state=0)"
+}

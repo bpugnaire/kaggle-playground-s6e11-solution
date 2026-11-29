@@ -1,0 +1,71 @@
+{
+  "competition": "playground-series-s6e11",
+  "target": "is_fraud",
+  "id_column": "id",
+  "splitter": "sklearn.model_selection.StratifiedKFold",
+  "n_splits": 5,
+  "shuffle": true,
+  "random_state": 2010,
+  "n_rows": 699960,
+  "dtype": "int8",
+  "fold_labels": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "row_alignment": "Original train.csv row order; each value is that row's validation fold.",
+  "train_csv_sha256": "87eaa10b8d17a7e4f657b8da1c66242431338bdd8b6ad45861521ac0c0e9fbd5",
+  "ordered_ids_targets_sha256": "4771af579dbd3d3d83f6a736556a555b5466e15ba7c9b0431110eb50a1737404",
+  "ordered_ids_targets_hash_encoding": "Ordered id as little-endian int64 bytes followed by ordered is_fraud as int8 bytes; SHA-256.",
+  "fold_file_sha256": "86ed2f4350235c67add93e647ca92913f15c2aeb8b94973dfd15b1bb50b863be",
+  "created_at_utc": "2026-11-01T14:00:11.385924+00:00",
+  "generation_versions": {
+    "numpy": "2.5.1",
+    "pandas": "3.0.3",
+    "scikit-learn": "1.9.1"
+  },
+  "fold_counts": [
+    {
+      "fold": 0,
+      "train_rows": 559968,
+      "validation_rows": 139992,
+      "validation_fraud": 2337,
+      "validation_nonfraud": 137655,
+      "validation_fraud_rate": 0.016693811074918567
+    },
+    {
+      "fold": 1,
+      "train_rows": 559968,
+      "validation_rows": 139992,
+      "validation_fraud": 2338,
+      "validation_nonfraud": 137654,
+      "validation_fraud_rate": 0.016700954340248014
+    },
+    {
+      "fold": 2,
+      "train_rows": 559968,
+      "validation_rows": 139992,
+      "validation_fraud": 2338,
+      "validation_nonfraud": 137654,
+      "validation_fraud_rate": 0.016700954340248014
+    },
+    {
+      "fold": 3,
+      "train_rows": 559968,
+      "validation_rows": 139992,
+      "validation_fraud": 2338,
+      "validation_nonfraud": 137654,
+      "validation_fraud_rate": 0.016700954340248014
+    },
+    {
+      "fold": 4,
+      "train_rows": 559968,
+      "validation_rows": 139992,
+      "validation_fraud": 2338,
+      "validation_nonfraud": 137654,
+      "validation_fraud_rate": 0.016700954340248014
+    }
+  ]
+}

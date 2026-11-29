@@ -1,0 +1,26 @@
+[project]
+name = "kaggle-playground-s6-e11"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "catboost>=1.2.10",
+    "lightgbm>=4.7.0",
+    "numpy>=2.5.4",
+    "optuna>=5.0.0",
+    "pandas>=3.1.0",
+    "pyarrow>=26.0.0",
+    "pytabkit>=1.8.0",
+    "scikit-learn>=1.9.1",
+    "tabicl==2.2.0",
+    "tabpfn==9.2.0",
+    "xgboost>=3.4.1",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "kaggle>=2.2.5",
+    "python-dotenv>=1.2.4",
+    "six>=1.17.0",
+    "tokenizers>=0.23.3",
+]
